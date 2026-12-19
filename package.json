@@ -1,0 +1,15 @@
+{
+  "name": "firewall-rule-planner",
+  "version": "1.2.0",
+  "private": true,
+  "description": "Draft a narrow, reviewable firewall rule with owner, purpose, scope and expiry; see the risks and get iptables, nftables, Cisco IOS/ASA, FortiGate, Windows and UFW commands plus a Markdown change record.",
+  "license": "SEE LICENSE IN LICENSE",
+  "homepage": "https://siberguvenlik.eretek.com/en/tools/firewall-rule-planner",
+  "scripts": {
+    "start": "node scripts/serve.js",
+    "test": "node test/run.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

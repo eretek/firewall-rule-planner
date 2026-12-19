@@ -1,0 +1,121 @@
+{
+ "tests": [
+  {
+   "in": {
+    "name": "CRM-Web-SQL",
+    "act": "allow",
+    "src": "10.20.30.0/24",
+    "szone": "DMZ",
+    "dst": "10.10.5.40",
+    "dzone": "SERVERS",
+    "proto": "tcp",
+    "ports": "1433",
+    "owner": "App Team",
+    "ticket": "CHG-2481",
+    "exp": "2027-06-30",
+    "purpose": "CRM web (DMZ) to SQL database, application pool only; admin access via a separate rule.",
+    "log": true
+   },
+   "v": {
+    "err": 0,
+    "warn": 0,
+    "codes": [
+     "ok"
+    ],
+    "ipt": 2
+   }
+  },
+  {
+   "in": {
+    "name": "Vendor-Support",
+    "act": "allow",
+    "src": "any",
+    "szone": "WAN",
+    "dst": "10.10.0.0/16",
+    "dzone": "LAN",
+    "proto": "tcp",
+    "ports": "3389, 5900, 20000-30000",
+    "owner": "",
+    "ticket": "",
+    "exp": "",
+    "purpose": "support",
+    "log": false
+   },
+   "v": {
+    "err": 1,
+    "warn": 5
+   }
+  },
+  {
+   "in": {
+    "name": "x",
+    "act": "allow",
+    "src": "any",
+    "dst": "any",
+    "proto": "any",
+    "ports": "",
+    "owner": "o",
+    "purpose": "yeterince uzun bir amaç açıklaması",
+    "exp": "2099-01-01",
+    "log": true
+   },
+   "v": {
+    "err": 1
+   }
+  },
+  {
+   "in": {
+    "name": "x",
+    "act": "deny",
+    "src": "203.0.113.0/24",
+    "dst": "any",
+    "proto": "tcp",
+    "ports": "22",
+    "owner": "o",
+    "purpose": "yeterince uzun bir amaç açıklaması",
+    "exp": "2020-01-01",
+    "log": true
+   },
+   "v": {
+    "err": 1
+   }
+  },
+  {
+   "in": {
+    "name": "x",
+    "act": "allow",
+    "src": "10.0.0.0/8, 2001:db8::/32",
+    "dst": "10.1.1.1, 2001:db8:1::1",
+    "proto": "udp",
+    "ports": "53",
+    "owner": "o",
+    "purpose": "yeterince uzun bir amaç açıklaması",
+    "exp": "2099-01-01",
+    "log": false
+   },
+   "v": {
+    "ipt": 2
+   }
+  },
+  {
+   "in": {
+    "name": "x",
+    "act": "allow",
+    "src": "10.0.0.300",
+    "proto": "tcp",
+    "ports": "80"
+   },
+   "err": "src"
+  },
+  {
+   "in": {
+    "name": "x",
+    "act": "allow",
+    "src": "10.0.0.1",
+    "proto": "tcp",
+    "ports": "80-70"
+   },
+   "err": "ports"
+  }
+ ]
+}
